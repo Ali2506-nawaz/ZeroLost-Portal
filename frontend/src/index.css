@@ -1,0 +1,139 @@
+@import "tailwindcss"; /* 2026 Creative Elite Premium Canvas Theme */ 
+
+html, body, #root { 
+  margin: 0; 
+  padding: 0; 
+  width: 100%; 
+  min-height: 100vh; 
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; 
+  color: #f1f5f9; 
+  background-color: #02050d !important; /* Premium Deep Obsidian Base */ 
+  overflow-x: hidden !important; 
+} 
+
+/* DYNAMIC GLOWING CUSTOM SYSTEM SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02050d !important; /* Matches baseline obsidian layout */
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #10b981 0%, #06b6d4 100%) !important;
+  border-radius: 10px !important;
+  border: 2px solid #02050d !important; /* Creates clear premium separation space */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #059669 0%, #0891b2 100%) !important;
+}
+
+* { 
+  box-sizing: border-box !important; 
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+} 
+
+/* 8K HYPER-REALISTIC HYBRID GRAPHICS BACKGROUND */ 
+.premium-loaded-bg { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100vw; 
+  height: 100vh; 
+  z-index: 0; 
+  pointer-events: none; 
+  /* Deep Volumetric Fog Gradient */ 
+  background: radial-gradient(140% 140% at 50% 50%, #041215 0%, #030811 50%, #010206 100%); 
+} 
+
+/* Iridescent Emerald Green Glass-Fluid Shape Left Lower Column */ 
+.premium-loaded-bg::before { 
+  content: ""; 
+  position: absolute; 
+  bottom: -10%; 
+  left: -15%; 
+  width: 65vw; 
+  height: 65vh; 
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.18) 0%, rgba(4, 120, 87, 0.05) 45%, transparent 70%); 
+  filter: blur(80px); 
+  animation: fluid-orbit-shift 18s ease-in-out infinite alternate; 
+} 
+
+/* Iridescent High-Class Cyan Curved Fluid Shape Top Right Column */ 
+.premium-loaded-bg::after { 
+  content: ""; 
+  position: absolute; 
+  top: -15%; 
+  right: -10%; 
+  width: 70vw; 
+  height: 70vh; 
+  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.16) 0%, rgba(8, 145, 178, 0.04) 50%, transparent 75%); 
+  filter: blur(90px); 
+  animation: fluid-orbit-shift 24s ease-in-out infinite alternate-reverse; 
+} 
+
+/* Cinematic Volumetric Bokeh and Particle Elements Overlay */ 
+.vector-structural-lines { 
+  position: absolute; 
+  inset: 0; 
+  background-image: radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.04) 1px, transparent 1px), radial-gradient(circle at 75% 40%, rgba(16, 185, 129, 0.05) 2px, transparent 2px), radial-gradient(circle at 45% 85%, rgba(6, 182, 212, 0.03) 1.5px, transparent 1.5px), linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px); 
+  background-size: 120px 120px, 200px 200px, 160px 160px, 60px 60px, 60px 60px; 
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%); 
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%); 
+} 
+
+/* 3D Unreal Engine Fluid Orbit Path Motion */ 
+@keyframes fluid-orbit-shift { 
+  0% { transform: translate(0px, 0px) rotate(0deg) scale(1); } 
+  50% { transform: translate(40px, -30px) rotate(10deg) scale(1.08); } 
+  100% { transform: translate(-20px, 20px) rotate(-5deg) scale(0.95); } 
+} 
+
+/* TRUE FIGMA BENTO-STYLE 3D FLOATING CARDS (With Premium Emerald Border Glows) */ 
+.figma-bento-card { 
+  background: linear-gradient(165deg, rgba(8, 18, 28, 0.65) 0%, rgba(3, 7, 14, 0.9) 100%) !important; 
+  backdrop-filter: blur(32px); 
+  -webkit-backdrop-filter: blur(32px); 
+  border: 1px solid rgba(16, 185, 129, 0.12) !important; 
+  border-radius: 28px !important; 
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.05) !important; 
+} 
+
+.figma-bento-card:hover { 
+  transform: translateY(-6px) scale(1.008); 
+  border-color: rgba(6, 182, 212, 0.45) !important; 
+  background: linear-gradient(165deg, rgba(10, 24, 38, 0.75) 0%, rgba(4, 10, 20, 0.95) 100%) !important; 
+  box-shadow: 0 25px 50px rgba(6, 182, 212, 0.08), 0 50px 100px -20px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.1) !important; 
+} 
+
+/* HIGH-PROFILE PREMIUM CHROMATIC BUTTONS */ 
+.chromatic-luxury-btn { 
+  background: linear-gradient(135deg, #047857 0%, #06b6d4 50%, #2563eb 100%) !important; 
+  background-size: 200% auto !important; 
+  color: #ffffff !important; 
+  box-shadow: 0 12px 28px -6px rgba(6, 182, 212, 0.45) !important; 
+  font-weight: 800 !important; 
+} 
+
+.chromatic-luxury-btn:hover { 
+  background-position: right center !important; 
+  transform: translateY(-2px); 
+  box-shadow: 0 20px 35px -4px rgba(6, 182, 212, 0.6) !important; 
+} 
+
+/* INSET HIGH-CLASS CORE INPUTS */ 
+.premium-spatial-input { 
+  background: rgba(2, 4, 8, 0.75) !important; 
+  border: 1px solid rgba(16, 185, 129, 0.15) !important; 
+  color: #f1f5f9 !important; 
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9) !important; 
+} 
+
+.premium-spatial-input:focus { 
+  border-color: #06b6d4 !important; 
+  background: rgba(4, 10, 18, 0.9) !important; 
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 20px rgba(6, 182, 212, 0.25) !important; 
+}
