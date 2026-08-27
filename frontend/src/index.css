@@ -1,139 +1,772 @@
-@import "tailwindcss"; /* 2026 Creative Elite Premium Canvas Theme */ 
+@import "tailwindcss";
 
-html, body, #root { 
-  margin: 0; 
-  padding: 0; 
-  width: 100%; 
-  min-height: 100vh; 
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; 
-  color: #f1f5f9; 
-  background-color: #02050d !important; /* Premium Deep Obsidian Base */ 
-  overflow-x: hidden !important; 
-} 
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  color: #f0f9ff;
+  background-color: #020617;
+  overflow-x: hidden;
+}
 
-/* DYNAMIC GLOWING CUSTOM SYSTEM SCROLLBAR */
+/* Premium cyan scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 5px;
+  height: 5px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #02050d !important; /* Matches baseline obsidian layout */
+  background: #0a0f1f;
+  border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #10b981 0%, #06b6d4 100%) !important;
-  border-radius: 10px !important;
-  border: 2px solid #02050d !important; /* Creates clear premium separation space */
+  background: linear-gradient(135deg, #06b6d4, #0ea5e9, #3b82f6);
+  border-radius: 10px;
+}
+* {
+  box-sizing: border-box;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #059669 0%, #0891b2 100%) !important;
+/* ========== 3D BACKGROUND – RESPONSIVE & CINEMATIC ========== */
+.premium-loaded-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, #0f172a 0%, #020617 100%);
+  background-size: 200% 200%;
+  animation: skyShift 20s ease infinite alternate;
+}
+@keyframes skyShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
 }
 
-* { 
-  box-sizing: border-box !important; 
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
-} 
+/* Glowing orbs – always proportional */
+.premium-loaded-bg::before {
+  content: "";
+  position: absolute;
+  width: min(120vh, 90vw);
+  height: min(120vh, 90vw);
+  top: -20%;
+  left: -30%;
+  background: radial-gradient(
+    circle,
+    rgba(6, 182, 212, 0.45),
+    rgba(14, 165, 233, 0.15) 60%,
+    transparent
+  );
+  filter: blur(80px);
+  animation: orbFloat 18s infinite alternate;
+}
+.premium-loaded-bg::after {
+  content: "";
+  position: absolute;
+  width: min(110vh, 80vw);
+  height: min(110vh, 80vw);
+  bottom: -30%;
+  right: -25%;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.4),
+    rgba(6, 182, 212, 0.1) 70%,
+    transparent
+  );
+  filter: blur(100px);
+  animation: orbFloat2 22s infinite alternate;
+}
+@keyframes orbFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(8%, 12%) scale(1.3);
+    opacity: 1;
+  }
+}
+@keyframes orbFloat2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-6%, -10%) scale(1.4);
+    opacity: 0.9;
+  }
+}
 
-/* 8K HYPER-REALISTIC HYBRID GRAPHICS BACKGROUND */ 
-.premium-loaded-bg { 
-  position: fixed; 
-  top: 0; 
-  left: 0; 
-  width: 100vw; 
-  height: 100vh; 
-  z-index: 0; 
-  pointer-events: none; 
-  /* Deep Volumetric Fog Gradient */ 
-  background: radial-gradient(140% 140% at 50% 50%, #041215 0%, #030811 50%, #010206 100%); 
-} 
+/* Dense particle field – responsive density */
+.particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 15% 25%, #06b6d4, transparent),
+    radial-gradient(3px 3px at 40% 70%, #0ea5e9, transparent),
+    radial-gradient(1px 1px at 75% 45%, #3b82f6, transparent),
+    radial-gradient(4px 4px at 90% 85%, #06b6d4, transparent),
+    radial-gradient(2px 2px at 8% 80%, #0ea5e9, transparent),
+    radial-gradient(3px 3px at 55% 15%, #3b82f6, transparent);
+  background-repeat: no-repeat;
+  background-size:
+    min(400px, 80vw) min(400px, 80vh),
+    min(500px, 90vw) min(500px, 90vh),
+    min(300px, 70vw) min(300px, 70vh),
+    min(600px, 100vw) min(600px, 100vh),
+    min(450px, 85vw) min(450px, 85vh),
+    min(350px, 75vw) min(350px, 75vh);
+  animation: particlesDrift 40s linear infinite;
+  opacity: 0.9;
+}
+@keyframes particlesDrift {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      300px 300px,
+      -200px 200px,
+      150px -150px,
+      -250px -250px,
+      200px -200px,
+      -150px 150px;
+  }
+}
 
-/* Iridescent Emerald Green Glass-Fluid Shape Left Lower Column */ 
-.premium-loaded-bg::before { 
-  content: ""; 
-  position: absolute; 
-  bottom: -10%; 
-  left: -15%; 
-  width: 65vw; 
-  height: 65vh; 
-  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.18) 0%, rgba(4, 120, 87, 0.05) 45%, transparent 70%); 
-  filter: blur(80px); 
-  animation: fluid-orbit-shift 18s ease-in-out infinite alternate; 
-} 
+/* 3D Rotating Rings – perfectly scaled with clamp(), */
+.ring-container {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  perspective: 1200px;
+  animation: rotateScene 60s infinite linear;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 2px solid rgba(6, 182, 212, 0.7);
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.5);
+  transform-style: preserve-3d;
+  animation: ringSpin 15s infinite linear;
+  will-change: transform;
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 165, 233, 0.8);
+  box-shadow: inset 0 0 20px rgba(14, 165, 233, 0.4);
+  animation: ringPulse 3s infinite alternate;
+}
+@keyframes ringPulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
 
-/* Iridescent High-Class Cyan Curved Fluid Shape Top Right Column */ 
-.premium-loaded-bg::after { 
-  content: ""; 
-  position: absolute; 
-  top: -15%; 
-  right: -10%; 
-  width: 70vw; 
-  height: 70vh; 
-  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.16) 0%, rgba(8, 145, 178, 0.04) 50%, transparent 75%); 
-  filter: blur(90px); 
-  animation: fluid-orbit-shift 24s ease-in-out infinite alternate-reverse; 
-} 
+/* Ring sizes –  */
+.ring:nth-child(1) {
+  transform: rotateX(75deg) rotateZ(15deg);
+  width: clamp(140px, 22vw, 260px) !important;
+  height: clamp(140px, 22vw, 260px) !important;
+  margin-left: calc(clamp(140px, 22vw, 260px) / -2) !important;
+  margin-top: calc(clamp(140px, 22vw, 260px) / -2) !important;
+  border-color: rgba(6, 182, 212, 0.8);
+  animation-duration: 22s;
+}
+.ring:nth-child(2) {
+  transform: rotateX(55deg) rotateY(35deg);
+  width: clamp(180px, 28vw, 320px) !important;
+  height: clamp(180px, 28vw, 320px) !important;
+  margin-left: calc(clamp(180px, 28vw, 320px) / -2) !important;
+  margin-top: calc(clamp(180px, 28vw, 320px) / -2) !important;
+  border-color: rgba(59, 130, 246, 0.7);
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+.ring:nth-child(3) {
+  transform: rotateY(65deg) rotateZ(40deg);
+  width: clamp(120px, 18vw, 220px) !important;
+  height: clamp(120px, 18vw, 220px) !important;
+  margin-left: calc(clamp(120px, 18vw, 220px) / -2) !important;
+  margin-top: calc(clamp(120px, 18vw, 220px) / -2) !important;
+  border-color: rgba(14, 165, 233, 0.8);
+  animation-duration: 20s;
+}
+.ring:nth-child(4) {
+  transform: rotateX(45deg) rotateY(20deg) rotateZ(90deg);
+  width: clamp(200px, 32vw, 360px) !important;
+  height: clamp(200px, 32vw, 360px) !important;
+  margin-left: calc(clamp(200px, 32vw, 360px) / -2) !important;
+  margin-top: calc(clamp(200px, 32vw, 360px) / -2) !important;
+  border-color: rgba(6, 182, 212, 0.7);
+  animation-duration: 35s;
+  animation-direction: alternate;
+}
 
-/* Cinematic Volumetric Bokeh and Particle Elements Overlay */ 
-.vector-structural-lines { 
-  position: absolute; 
-  inset: 0; 
-  background-image: radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.04) 1px, transparent 1px), radial-gradient(circle at 75% 40%, rgba(16, 185, 129, 0.05) 2px, transparent 2px), radial-gradient(circle at 45% 85%, rgba(6, 182, 212, 0.03) 1.5px, transparent 1.5px), linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px); 
-  background-size: 120px 120px, 200px 200px, 160px 160px, 60px 60px, 60px 60px; 
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%); 
-  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%); 
-} 
+/* Floating cubes – responsive count & size */
+.floating-cubes {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+.cube {
+  position: absolute;
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.35),
+    rgba(14, 165, 233, 0.15)
+  );
+  border: 1px solid rgba(6, 182, 212, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transform: rotateX(35deg) rotateY(45deg);
+  animation: floatCube 8s infinite alternate ease-in-out;
+}
+.cube:nth-child(1) {
+  top: 12%;
+  left: 8%;
+  width: clamp(25px, 4vw, 60px);
+  height: clamp(25px, 4vw, 60px);
+  animation-duration: 14s;
+}
+.cube:nth-child(2) {
+  bottom: 18%;
+  right: 6%;
+  width: clamp(20px, 3.5vw, 50px);
+  height: clamp(20px, 3.5vw, 50px);
+  animation-duration: 10s;
+  animation-delay: 1s;
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.35),
+    rgba(6, 182, 212, 0.15)
+  );
+}
+.cube:nth-child(3) {
+  top: 55%;
+  left: 85%;
+  width: clamp(20px, 3.5vw, 50px);
+  height: clamp(20px, 3.5vw, 50px);
+  animation-duration: 16s;
+  animation-delay: 2s;
+}
+.cube:nth-child(4) {
+  top: 25%;
+  right: 12%;
+  width: clamp(18px, 3vw, 35px);
+  height: clamp(18px, 3vw, 35px);
+  animation-duration: 11s;
+}
+.cube:nth-child(5) {
+  bottom: 35%;
+  left: 15%;
+  width: clamp(30px, 5vw, 65px);
+  height: clamp(30px, 5vw, 65px);
+  animation-duration: 13s;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.35),
+    rgba(59, 130, 246, 0.15)
+  );
+}
+.cube:nth-child(6) {
+  top: 75%;
+  left: 35%;
+  width: clamp(20px, 3.5vw, 45px);
+  height: clamp(20px, 3.5vw, 45px);
+  animation-duration: 15s;
+}
+.cube:nth-child(7) {
+  top: 45%;
+  left: 55%;
+  width: clamp(15px, 2.5vw, 30px);
+  height: clamp(15px, 2.5vw, 30px);
+  animation-duration: 8s;
+}
+.cube:nth-child(8) {
+  bottom: 8%;
+  left: 65%;
+  width: clamp(25px, 4vw, 55px);
+  height: clamp(25px, 4vw, 55px);
+  animation-duration: 17s;
+}
+.cube:nth-child(9) {
+  top: 85%;
+  right: 25%;
+  width: clamp(18px, 3vw, 35px);
+  height: clamp(18px, 3vw, 35px);
+  animation-duration: 12s;
+}
+.cube:nth-child(10) {
+  top: 10%;
+  right: 35%;
+  width: clamp(20px, 3.5vw, 45px);
+  height: clamp(20px, 3.5vw, 45px);
+  animation-duration: 9s;
+}
 
-/* 3D Unreal Engine Fluid Orbit Path Motion */ 
-@keyframes fluid-orbit-shift { 
-  0% { transform: translate(0px, 0px) rotate(0deg) scale(1); } 
-  50% { transform: translate(40px, -30px) rotate(10deg) scale(1.08); } 
-  100% { transform: translate(-20px, 20px) rotate(-5deg) scale(0.95); } 
-} 
+/* 3D Torus Knot –  */
+.torus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(120px, 18vw, 220px) !important;
+  height: clamp(120px, 18vw, 220px) !important;
+  margin-left: calc(clamp(120px, 18vw, 220px) / -2) !important;
+  margin-top: calc(clamp(120px, 18vw, 220px) / -2) !important;
+  border-radius: 50%;
+  border: 2px solid rgba(6, 182, 212, 0.6);
+  transform-style: preserve-3d;
+  animation: torusRotate 20s infinite linear;
+}
+.torus::before,
+.torus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(clamp(120px, 18vw, 220px) * 1.25) !important;
+  height: calc(clamp(120px, 18vw, 220px) * 0.4) !important;
+  margin-left: calc(clamp(120px, 18vw, 220px) * -0.625) !important;
+  margin-top: calc(clamp(120px, 18vw, 220px) * -0.2) !important;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 165, 233, 0.6);
+  transform-style: preserve-3d;
+}
+.torus::before {
+  transform: rotateX(90deg);
+}
+.torus::after {
+  transform: rotateY(90deg);
+}
+@keyframes torusRotate {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(180deg);
+  }
+}
 
-/* TRUE FIGMA BENTO-STYLE 3D FLOATING CARDS (With Premium Emerald Border Glows) */ 
-.figma-bento-card { 
-  background: linear-gradient(165deg, rgba(8, 18, 28, 0.65) 0%, rgba(3, 7, 14, 0.9) 100%) !important; 
-  backdrop-filter: blur(32px); 
-  -webkit-backdrop-filter: blur(32px); 
-  border: 1px solid rgba(16, 185, 129, 0.12) !important; 
-  border-radius: 28px !important; 
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.05) !important; 
-} 
+/* Light rays – full width sweep */
+.light-ray,
+.light-ray2 {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+}
+.light-ray {
+  background: linear-gradient(
+    125deg,
+    rgba(6, 182, 212, 0.12),
+    rgba(14, 165, 233, 0.05) 30%,
+    transparent 60%
+  );
+  transform: rotate(25deg) translateX(-30%);
+  animation: raySweep 18s infinite linear;
+}
+.light-ray2 {
+  background: linear-gradient(
+    215deg,
+    rgba(59, 130, 246, 0.1),
+    rgba(6, 182, 212, 0.04) 40%,
+    transparent 70%
+  );
+  transform: rotate(-15deg) translateX(-20%);
+  animation: raySweep2 22s infinite linear;
+}
+@keyframes raySweep {
+  0% {
+    transform: rotate(25deg) translateX(-100%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(25deg) translateX(100%);
+    opacity: 0.2;
+  }
+}
+@keyframes raySweep2 {
+  0% {
+    transform: rotate(-15deg) translateX(100%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(-15deg) translateX(-100%);
+    opacity: 0.2;
+  }
+}
 
-.figma-bento-card:hover { 
-  transform: translateY(-6px) scale(1.008); 
-  border-color: rgba(6, 182, 212, 0.45) !important; 
-  background: linear-gradient(165deg, rgba(10, 24, 38, 0.75) 0%, rgba(4, 10, 20, 0.95) 100%) !important; 
-  box-shadow: 0 25px 50px rgba(6, 182, 212, 0.08), 0 50px 100px -20px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.1) !important; 
-} 
+/* 3D Grid – depth */
+.vector-structural-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+  background-size: clamp(20px, 4vw, 40px) clamp(20px, 4vw, 40px);
+  transform: rotateX(25deg) translateZ(-80px);
+  transform-style: preserve-3d;
+  animation: gridShift 15s linear infinite;
+  opacity: 0.4;
+}
+@keyframes gridShift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
+  }
+}
 
-/* HIGH-PROFILE PREMIUM CHROMATIC BUTTONS */ 
-.chromatic-luxury-btn { 
-  background: linear-gradient(135deg, #047857 0%, #06b6d4 50%, #2563eb 100%) !important; 
-  background-size: 200% auto !important; 
-  color: #ffffff !important; 
-  box-shadow: 0 12px 28px -6px rgba(6, 182, 212, 0.45) !important; 
-  font-weight: 800 !important; 
-} 
+/* ===== PERFECTED BENTO CARD (Glass + Silver Continuous Line + Mouse Follower) ===== */
+.figma-bento-card {
+  /* Glass effect */
+  background: rgba(15, 25, 45, 0.25);
+  backdrop-filter: blur(4px) saturate(130%);
+  -webkit-backdrop-filter: blur(4px) saturate(120%);
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
 
-.chromatic-luxury-btn:hover { 
-  background-position: right center !important; 
-  transform: translateY(-2px); 
-  box-shadow: 0 20px 35px -4px rgba(6, 182, 212, 0.6) !important; 
-} 
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+  perspective: 1200px;
+  overflow: hidden;
+  position: relative;
+}
 
-/* INSET HIGH-CLASS CORE INPUTS */ 
-.premium-spatial-input { 
-  background: rgba(2, 4, 8, 0.75) !important; 
-  border: 1px solid rgba(16, 185, 129, 0.15) !important; 
-  color: #f1f5f9 !important; 
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9) !important; 
-} 
+/* Cyan gradient border on hover  */
+.figma-bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  padding: 2px;
+  background: linear-gradient(135deg, #0891b2, #06b6d4, #0ea5e9);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 2;
+  pointer-events: none;
+}
+.figma-bento-card:hover::before {
+  opacity: 1;
+}
 
-.premium-spatial-input:focus { 
-  border-color: #06b6d4 !important; 
-  background: rgba(4, 10, 18, 0.9) !important; 
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 20px rgba(6, 182, 212, 0.25) !important; 
+/* ===== SILVER RUNNING LINE – ===== */
+.figma-bento-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  padding: 2px;
+
+  /* Improved: Wide silver band from 160deg to 360deg with smooth falloff */
+  background: conic-gradient(
+    from var(--silver-angle, 0deg),
+    transparent 0deg,
+    transparent 160deg,
+    rgba(255, 255, 255, 0.2) 200deg,
+    rgba(255, 255, 255, 0.9) 240deg,
+    rgba(255, 255, 255, 0.9) 300deg,
+    rgba(255, 255, 255, 0.2) 340deg,
+    transparent 360deg
+  );
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  z-index: 1;
+  animation: silverSweep 6s linear infinite; /* Slower, elegant */
+}
+
+.figma-bento-card:hover::after {
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(6, 182, 214, 0.5) 30%,
+    rgba(14, 165, 233, 0.2) 60%,
+    transparent 80%
+  );
+  animation-play-state: paused;
+}
+
+/* Property for smooth angle animation */
+@property --silver-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes silverSweep {
+  0% {
+    --silver-angle: 0deg;
+  }
+  100% {
+    --silver-angle: 360deg;
+  }
+}
+
+/* ===== PREMIUM BUTTON – High contrast, vibrant, luminous ===== */
+.chromatic-luxury-btn {
+  background: linear-gradient(
+    135deg,
+    #0ea5e9 0%,
+    #06b6d4 20%,
+    #38bdf8 45%,
+    #3b82f6 70%,
+    #0ea5e9 100%
+  );
+  background-size: 300% auto;
+  border: 1px solid rgba(6, 182, 212, 0.8);
+  border-radius: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  box-shadow:
+    0 0 12px rgba(6, 182, 212, 0.4),
+    0 4px 12px -2px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+
+/* Animated gradient shift + stronger glow */
+.chromatic-luxury-btn:hover {
+  background-position: 100% 0%;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 0 30px rgba(255, 255, 255, 0.08),
+    /* soft white glow – neutral */ 0 8px 24px -6px rgba(0, 0, 0, 0.3),
+    /* clean depth – no color */ 0 12px 40px -8px rgba(0, 0, 0, 0.25),
+    /* extra depth */ inset 0 1px 0 rgba(255, 255, 255, 0.4); /* top edge highlight */
+  border-color: rgba(6, 182, 212, 1);
+}
+
+/* Sweeping light reflection – wider, brighter */
+.chromatic-luxury-btn::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -150%;
+  width: 200%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 40%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  transform: rotate(25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.chromatic-luxury-btn:hover::before {
+  left: 100%;
+}
+
+/* Press effect */
+.chromatic-luxury-btn:active {
+  transform: translateY(2px) scale(0.98);
+  transition: 0.05s linear;
+  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.4);
+}
+
+/* Disabled state */
+.chromatic-luxury-btn:disabled {
+  opacity: 0.5;
+  transform: none;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+  box-shadow: 0 2px 6px rgba(6, 182, 212, 0.2);
+}
+/* Input fields – neon cyan focus */
+.premium-spatial-input {
+  background: rgba(2, 5, 15, 0.8);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  border-radius: 1rem;
+  color: white;
+  transition: all 0.25s;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+.premium-spatial-input:focus {
+  border-color: #06b6d4;
+  box-shadow:
+    0 0 0 4px rgba(6, 182, 212, 0.3),
+    inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  transform: scale(1.01);
+  background: rgba(4, 12, 24, 0.95);
+}
+
+/* Shimmer text – vibrant, fast, with neon glow */
+.shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #06b6d4 25%,
+    #0ea5e9 50%,
+    #3b82f6 75%,
+    #ffffff 100%
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 2s linear infinite;
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.3);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Optional: subtle hover pause for readability */
+.shimmer-text:hover {
+  animation-play-state: paused;
+  text-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+/* Floating cube animation */
+@keyframes floatCube {
+  0% {
+    transform: translateY(0px) rotateX(35deg) rotateY(45deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-40px) rotateX(55deg) rotateY(65deg);
+    opacity: 1;
+  }
+}
+@keyframes rotateScene {
+  0% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(360deg);
+  }
+}
+@keyframes ringSpin {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+/* Extra fine-tuning for very small screens – only opacity reductions, no ring overrides */
+@media (max-width: 640px) {
+  .particles {
+    opacity: 0.6;
+  }
+  .light-ray,
+  .light-ray2 {
+    opacity: 0.5;
+  }
+  .vector-structural-lines {
+    opacity: 0.3;
+  }
+}
+
+/* 🖥️ Laptop screens (≥1024px) – rings & torus 25% smaller than mobile */
+@media (min-width: 1024px) {
+  .ring:nth-child(1) {
+    width: clamp(180px, 26.25vw, 315px);
+    height: clamp(180px, 26.25vw, 315px);
+    margin-left: calc(clamp(180px, 26.25vw, 315px) / -2);
+    margin-top: calc(clamp(180px, 26.25vw, 315px) / -2);
+  }
+  .ring:nth-child(2) {
+    width: clamp(240px, 31.5vw, 375px);
+    height: clamp(240px, 31.5vw, 375px);
+    margin-left: calc(clamp(240px, 31.5vw, 375px) / -2);
+    margin-top: calc(clamp(240px, 31.5vw, 375px) / -2);
+  }
+  .ring:nth-child(3) {
+    width: clamp(160px, 22.5vw, 285px);
+    height: clamp(160px, 22.5vw, 285px);
+    margin-left: calc(clamp(160px, 22.5vw, 285px) / -2);
+    margin-top: calc(clamp(160px, 22.5vw, 285px) / -2);
+  }
+  .ring:nth-child(4) {
+    width: clamp(270px, 36vw, 420px);
+    height: clamp(270px, 36vw, 420px);
+    margin-left: calc(clamp(270px, 36vw, 420px) / -2);
+    margin-top: calc(clamp(270px, 36vw, 420px) / -2);
+  }
+  .torus {
+    width: clamp(180px, 21vw, 255px);
+    height: clamp(180px, 21vw, 255px);
+    margin-left: calc(clamp(180px, 21vw, 255px) / -2);
+    margin-top: calc(clamp(180px, 21vw, 255px) / -2);
+  }
+  .torus::before,
+  .torus::after {
+    width: calc(clamp(180px, 21vw, 255px) * 1.25);
+    height: calc(clamp(180px, 21vw, 255px) * 0.4);
+    margin-left: calc(clamp(180px, 21vw, 255px) * -0.625);
+    margin-top: calc(clamp(180px, 21vw, 255px) * -0.2);
+  }
 }

@@ -3,11 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"> -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover"
+    />
+    <title>ZeroLost - Campus Lost & Found Portal</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Cinematic Interaction Event Engine -->
+    <script>
+      document.addEventListener("mousemove", function (e) {
+        // 1. Existing 3D Rings Parallax Execution
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        const rings = document.querySelectorAll(".ring");
+        rings.forEach((ring, i) => {
+          ring.style.transform = `rotateX(${70 + y * 10}deg) rotateY(${x * 20}deg) rotateZ(${i * 90}deg)`;
+        });
+
+        // 2. Continuous Hybrid Bento Box Border Light Controller
+        const bentoCards = document.querySelectorAll(".figma-bento-card");
+        bentoCards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const cardX = e.clientX - rect.left;
+          const cardY = e.clientY - rect.top;
+
+          // Injecting pixel tracking inputs into GPU variables
+          card.style.setProperty("--mouse-x", `${cardX}px`);
+          card.style.setProperty("--mouse-y", `${cardY}px`);
+        });
+      });
+    </script>
   </body>
 </html>
